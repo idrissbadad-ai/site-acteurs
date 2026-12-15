@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Les Revenants du cinéma</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1><a href="index.html">Les Revenants du cinéma</a></h1>
+    <p>Ils nous ont quittés, mais ils se baladent encore ici. Cliquez sur un acteur pour le faire revenir.</p>
+  </header>
+
+  <main>
+    <div id="scene"></div>
+
+    <div class="liste">
+      <h3>Tous les acteurs</h3>
+      <div id="liens"></div>
+    </div>
+  </main>
+
+  <footer>Projet site web - 2026</footer>
+
+  <script src="data.js"></script>
+  <script>
+    const scene = document.getElementById("scene");
+    const marcheurs = [];
+
+    // Création d'un petit bonhomme pour chaque acteur
+    acteurs.forEach(function (a) {
+      const lien = document.createElement("a");
+      lien.className = "marcheur";
+      lien.href = "acteur.html?id=" + a.id;
+      lien.innerHTML =
+        '<div class="tete" style="background:' + a.couleur + '">' + initiales(a.nom) + "</div>" +
+        '<div class="corps"></div>' +
+        '<div class="nom">' + a.nom + "</div>";
+      scene.appendChild(lien);
+
+      marcheurs.push({
+        element: lien,
+        x: Math.random() * (scene.clientWidth - 70),
+        y: Math.random() * (scene.clientHeight - 110),
+        vx: (Math.random() * 2 - 1) * 1.5,
+        vy: (Math.random() * 2 - 1) * 1.5,
+        pause: false
+      });
+
+      // L'acteur s'arrête quand on passe la souris dessus
+      lien.addEventListener("mouseenter", function () { marcheurs[acteurs.indexOf(a)].pause = true; });
+      lien.addEventListener("mouseleave", function () { marcheurs[acteurs.indexOf(a)].pause = false; });
+
+      document.getElementById("liens").innerHTML += '<a href="acteur.html?id=' + a.id + '">' + a.nom + "</a>";
+    });
+
+    // Fait bouger tous les acteurs
+    function deplacer() {
+      const largeur = scene.clientWidth - 70;
+      const hauteur = scene.clientHeight - 110;
+
+      marcheurs.forEach(function (m) {
+        if (m.pause) return;
+
+        // De temps en temps, l'acteur change de direction
+        if (Math.random() < 0.01) {
+          m.vx = (Math.random() * 2 - 1) * 1.5;
+          m.vy = (Math.random() * 2 - 1) * 1.5;
+        }
+
+        m.x += m.vx;
+        m.y += m.vy;
+
+        // Il rebondit sur les bords
+        if (m.x < 0 || m.x > largeur) { m.vx = -m.vx; m.x = Math.max(0, Math.min(largeur, m.x)); }
+        if (m.y < 0 || m.y > hauteur) { m.vy = -m.vy; m.y = Math.max(0, Math.min(hauteur, m.y)); }
+
+        m.element.style.left = m.x + "px";
+        m.element.style.top = m.y + "px";
+        m.element.classList.toggle("retourne", m.vx < 0);
+      });
+
+      requestAnimationFrame(deplacer);
+    }
+
+    deplacer();
+  </script>
+</body>
+</html>

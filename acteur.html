@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acteur - Les Revenants du cinéma</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1><a href="index.html">Les Revenants du cinéma</a></h1>
+  </header>
+
+  <main>
+    <p><a class="bouton" href="index.html">&larr; Retour à l'accueil</a></p>
+    <div id="contenu"></div>
+  </main>
+
+  <footer>Projet site web - 2026</footer>
+
+  <script src="data.js"></script>
+  <script>
+    const id = new URLSearchParams(window.location.search).get("id");
+    const acteur = getActeur(id);
+    const contenu = document.getElementById("contenu");
+
+    if (!acteur) {
+      contenu.innerHTML = "<h2>Acteur introuvable</h2><p>Cette tombe est vide...</p>";
+    } else {
+      document.title = acteur.nom + " - Les Revenants du cinéma";
+
+      contenu.innerHTML =
+        '<div class="zone">' +
+          '<div class="tombe" id="tombe">' +
+            '<div class="rip">RIP</div>' +
+            "<div>" + acteur.nom + "</div>" +
+            '<div class="dates">' + acteur.naissance + " - " + acteur.deces + "</div>" +
+          "</div>" +
+          '<div class="revenant" id="revenant">' +
+            '<div class="tete" style="background:' + acteur.couleur + '">' + initiales(acteur.nom) + "</div>" +
+            '<div class="corps"></div>' +
+          "</div>" +
+        "</div>" +
+        '<p class="message" id="message">Ici repose ' + acteur.nom + "...</p>" +
+        '<p class="compteur" id="compteur"></p>' +
+        '<div class="fiche" id="fiche">' +
+          "<h2>" + acteur.nom + "</h2>" +
+          "<p>" + acteur.naissance + " - " + acteur.deces + "</p>" +
+          "<p>" + acteur.bio + "</p>" +
+          "<h3>Films connus</h3>" +
+          "<ul><li>" + acteur.films.join("</li><li>") + "</li></ul>" +
+          '<button class="bouton" onclick="location.reload()">Le refaire revenir</button>' +
+          '<a class="bouton" href="index.html">Le laisser se balader</a>' +
+        "</div>";
+
+      const tombe = document.getElementById("tombe");
+      const revenant = document.getElementById("revenant");
+      const message = document.getElementById("message");
+
+      // Étape 1 : la tombe tremble
+      setTimeout(function () {
+        tombe.classList.add("tremble");
+        message.textContent = "Quelque chose bouge...";
+      }, 1000);
+
+      // Étape 2 : la tombe tombe et l'acteur sort
+      setTimeout(function () {
+        tombe.classList.remove("tremble");
+        tombe.classList.add("tombee");
+        revenant.classList.add("debout");
+      }, 2500);
+
+      // Étape 3 : il est revenu, on affiche sa fiche
+      setTimeout(function () {
+        revenant.classList.add("danse");
+        message.textContent = acteur.nom + " est revenu" + acteur.e + " à la vie !";
+        const n = ajouterResurrection(acteur.id);
+        document.getElementById("compteur").textContent =
+          "Revenu" + acteur.e + " " + n + " fois sur ce navigateur";
+        document.getElementById("fiche").classList.add("visible");
+      }, 3600);
+    }
+  </script>
+</body>
+</html>

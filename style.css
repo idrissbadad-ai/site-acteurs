@@ -1,0 +1,149 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #1e1e2a;
+  color: #eee;
+}
+
+header { background: #111; padding: 15px 30px; }
+header h1 { margin: 0; font-size: 22px; }
+header a { color: #eee; text-decoration: none; }
+header p { margin: 5px 0 0 0; color: #aaa; font-size: 14px; }
+
+main { max-width: 1000px; margin: 20px auto; padding: 0 20px; }
+
+footer { text-align: center; padding: 15px; color: #777; font-size: 13px; }
+
+/* ----- Accueil : la scène où les acteurs se baladent ----- */
+#scene {
+  position: relative;
+  height: 450px;
+  background: linear-gradient(#2c2c40, #3b5d3b 80%);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.marcheur {
+  position: absolute;
+  width: 70px;
+  text-align: center;
+  cursor: pointer;
+  text-decoration: none;
+  color: white;
+}
+
+.tete {
+  width: 50px;
+  height: 50px;
+  margin: 0 auto;
+  border-radius: 50%;
+  border: 3px solid white;
+  line-height: 44px;
+  font-weight: bold;
+  font-size: 18px;
+  animation: marche 0.5s infinite alternate;
+}
+
+.corps {
+  width: 30px;
+  height: 25px;
+  margin: 0 auto;
+  border-radius: 10px 10px 4px 4px;
+  background: #ddd;
+}
+
+.marcheur .nom { font-size: 12px; margin-top: 3px; }
+.marcheur.retourne .corps { transform: rotate(-8deg); }
+.marcheur .corps { transform: rotate(8deg); }
+.marcheur:hover .tete { border-color: gold; animation-play-state: paused; }
+
+@keyframes marche {
+  from { margin-top: 0; }
+  to { margin-top: -6px; }
+}
+
+.liste { margin-top: 20px; }
+.liste a { color: #ccc; margin-right: 15px; }
+
+/* ----- Page acteur ----- */
+.zone {
+  position: relative;
+  height: 320px;
+  background: linear-gradient(#2c2c40, #3b5d3b 85%);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.tombe {
+  position: absolute;
+  left: 50%;
+  bottom: 20px;
+  width: 160px;
+  height: 200px;
+  margin-left: -80px;
+  background: #888;
+  border-radius: 80px 80px 5px 5px;
+  text-align: center;
+  color: #333;
+  padding-top: 40px;
+  z-index: 2;
+}
+
+.tombe .rip { font-size: 32px; font-weight: bold; }
+.tombe .dates { font-size: 14px; }
+
+.tombe.tremble { animation: tremble 0.1s infinite; }
+.tombe.tombee { transform-origin: bottom right; transform: rotate(90deg); transition: transform 0.6s; }
+
+@keyframes tremble {
+  0% { margin-left: -82px; }
+  50% { margin-left: -78px; }
+  100% { margin-left: -82px; }
+}
+
+.revenant {
+  position: absolute;
+  left: 50%;
+  bottom: -120px;
+  margin-left: -45px;
+  width: 90px;
+  color: white;
+  font-weight: bold;
+  text-align: center;
+  transition: bottom 1s;
+  z-index: 1;
+}
+
+.revenant.debout { bottom: 40px; }
+.revenant .tete { width: 70px; height: 70px; line-height: 64px; font-size: 24px; }
+.revenant .corps { width: 44px; height: 40px; }
+.revenant.danse .tete { animation: marche 0.3s infinite alternate; }
+
+.message { font-size: 22px; text-align: center; margin: 20px 0 5px 0; min-height: 30px; }
+.compteur { text-align: center; color: #aaa; }
+
+.fiche {
+  background: #2a2a38;
+  padding: 20px;
+  border-radius: 8px;
+  margin-top: 20px;
+  opacity: 0;
+  transition: opacity 1s;
+}
+
+.fiche.visible { opacity: 1; }
+
+.bouton {
+  display: inline-block;
+  background: #444;
+  color: white;
+  padding: 8px 14px;
+  border-radius: 4px;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  margin-right: 10px;
+}
