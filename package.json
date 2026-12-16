@@ -1,0 +1,23 @@
+{
+  "name": "touche-touche-3d",
+  "version": "1.3.0",
+  "description": "Jeu de touche touche (chat) en 3D dans le navigateur, avec Three.js",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "verifier-fiche": "node scripts/verifier-fiche.js"
+  },
+  "dependencies": {
+    "three": "^0.187.0",
+    "ws": "^8.23.3"
+  },
+  "devDependencies": {
+    "vitest": "^5.1.2"
+  }
+}

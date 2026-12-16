@@ -1,0 +1,14 @@
+# Configuration Render (Blueprint). Render lit ce fichier à la racine du dépôt.
+# Double barrière avant chaque mise en ligne :
+#   1. autoDeployTrigger: checksPass -> Render attend que les vérifications GitHub (workflow « Tests ») soient vertes.
+#   2. buildCommand -> la construction échoue (et rien n'est déployé) si un test automatique échoue
+#      ou si la fiche de test manuelle n'est pas entièrement validée.
+services:
+  - type: web
+    name: touche-touche-3d
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm test && npm run verifier-fiche
+    startCommand: npm start
+    healthCheckPath: /healthz
+    autoDeployTrigger: checksPass

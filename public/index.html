@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Touche touche 3D</title>
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%90%B1%3C/text%3E%3C/svg%3E" />
+  <script type="importmap">
+    { "imports": { "three": "/vendor/three/three.module.js", "three/addons/": "/vendor/three-addons/" } }
+  </script>
+</head>
+<body>
+  <div id="hud">
+    <div id="timer" data-testid="timer">1:30</div>
+    <div id="status" data-testid="status"></div>
+    <ol id="scores" data-testid="scores"></ol>
+  </div>
+  <div id="flash"></div>
+
+  <div id="overlay" data-testid="overlay">
+    <div class="panel">
+      <h1>Touche touche 3D</h1>
+      <p id="overlay-text" class="rules">Le <strong class="red">chasseur</strong> touche quelqu'un pour lui passer le rôle. Celui qui a été chasseur le <strong>moins longtemps</strong> gagne.
+        <button type="button" id="help-open" class="link" data-testid="help-open">Commandes</button></p>
+
+      <!-- Écran d'accueil / connexion -->
+      <section id="home" data-testid="home">
+        <label class="field">Pseudo
+          <input id="pseudo" data-testid="pseudo" maxlength="16" autocomplete="nickname" placeholder="Ton pseudo" />
+        </label>
+        <div class="pick">
+          <span>Personnage</span>
+          <div id="profiles" class="row" data-testid="profiles"></div>
+          <p id="profile-desc" class="small"></p>
+          <span>Skin</span>
+          <div id="skins" class="row" data-testid="skins"></div>
+          <p id="stats" class="small" data-testid="stats"></p>
+        </div>
+        <div class="tabs" role="tablist">
+          <button type="button" id="tab-solo" class="tab on" role="tab" data-testid="tab-solo">Solo</button>
+          <button type="button" id="tab-multi" class="tab" role="tab" data-testid="tab-multi">Multijoueur</button>
+        </div>
+        <div id="pane-solo">
+          <label class="inline">Bots
+            <select id="bots"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select>
+          </label>
+          <button id="start" data-testid="start">Jouer</button>
+        </div>
+        <div id="pane-multi" hidden>
+          <button id="create-room" data-testid="create-room">Créer un salon</button>
+          <div class="join">
+            <input id="room-code" data-testid="room-code" maxlength="4" placeholder="CODE" autocomplete="off" />
+            <button id="join-room" data-testid="join-room">Rejoindre</button>
+          </div>
+        </div>
+        <p id="net-msg" class="small warn" data-testid="net-msg" role="status"></p>
+        <p id="loading" class="small" data-testid="loading">Chargement des personnages…</p>
+      </section>
+
+      <!-- Salon multijoueur -->
+      <section id="lobby" hidden data-testid="lobby">
+        <p class="small">Code du salon, à donner à tes amis :</p>
+        <div id="lobby-code" class="code" data-testid="lobby-code">----</div>
+        <ul id="lobby-players" data-testid="lobby-players"></ul>
+        <div id="host-controls">
+          <label class="inline">Bots en plus
+            <select id="lobby-bots" data-testid="lobby-bots"><option>0</option><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select>
+          </label>
+          <button id="lobby-start" data-testid="lobby-start">Lancer la partie</button>
+        </div>
+        <p id="lobby-wait" class="small">En attente de l'hôte…</p>
+        <p id="lobby-msg" class="small warn" role="status"></p>
+        <button id="lobby-leave" class="ghost" data-testid="lobby-leave">Quitter le salon</button>
+      </section>
+
+      <!-- Pause -->
+      <section id="pausebox" hidden>
+        <button id="resume" data-testid="resume">Reprendre</button>
+        <button id="quit" class="ghost" data-testid="quit">Retour à l'accueil</button>
+      </section>
+    </div>
+  </div>
+
+  <div id="help" hidden data-testid="help">
+    <div class="panel">
+      <h2>Commandes</h2>
+      <ul class="keys-list">
+        <li><kbd>Souris</kbd> regarder · <kbd>Z</kbd><kbd>Q</kbd><kbd>S</kbd><kbd>D</kbd> se déplacer · <kbd>←</kbd><kbd>→</kbd> tourner</li>
+        <li><kbd>Espace</kbd> sauter · <kbd>C</kbd> glisser · <kbd>V</kbd> vue 1re / 3e personne</li>
+        <li><kbd>Maj</kbd> fuyard : Sprint · chasseur : Bond</li>
+        <li><kbd>E</kbd> fuyard : Flaque de glu · chasseur : Rugissement</li>
+        <li><kbd>M</kbd> musique · <kbd>Échap</kbd> pause</li>
+      </ul>
+      <p class="small">Sur la carte : <b>buissons</b> pour se cacher des bots, <b>tremplins</b> orange pour sauter très haut, <b>accélérateurs</b> jaunes pour un coup de vitesse, souches pour monter dessus.</p>
+      <button id="help-close" data-testid="help-close">OK</button>
+    </div>
+  </div>
+
+  <canvas id="radar" width="170" height="170" data-testid="radar"></canvas>
+  <div id="crosshair"></div>
+  <div id="vignette"></div>
+  <div id="abilities" data-testid="abilities"></div>
+  <button id="music" class="music" data-testid="music" title="Musique (M)">Musique</button>
+  <div id="joystick"><div id="stick"></div></div>
+  <div id="touch-buttons"><button id="btn-slide">C</button><button id="btn-special">E</button><button id="btn-move">Maj</button><button id="btn-jump">Saut</button></div>
+  <script type="module" src="/main.js"></script>
+</body>
+</html>
